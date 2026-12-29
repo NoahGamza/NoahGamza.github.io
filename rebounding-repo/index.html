@@ -80,13 +80,18 @@ body { font-size: 16px; } .rr h1 { font-size: 38px; line-height: 1.1; } .rr h2 {
 .tl .tn { grid-template-columns: 7px 1fr 42px 52px; padding: 5px 0; } .tl .tn .nm, .tl .tn b { font-weight: 400; } .tl h3 + .tn .nm, .tl h3 + .tn b { font-weight: 700; }
 body { background: var(--page); } .rr section { margin-top: 26px; } .rr #view-player section { margin-top: 0; }
 .rr .rr-pick select, .rr .rr-pick input { background: transparent; }
-.card, #leaders, #leaderboards, #build-chart, #definitions { background: var(--panel); padding: 16px 20px 20px; border-top: 3px solid var(--ink); }
+.card, #example, #leaders, #leaderboards, #build-chart, #definitions { background: var(--panel); padding: 16px 20px 20px; border-top: 3px solid var(--ink); }
 .rr h2, .rr .card h2 { border-top: 0; padding-top: 0; } .rr h2 { margin-bottom: 12px; } .rr .card h2 { margin-bottom: 6px; }
 #player-card { grid-template-columns: minmax(0, 1fr); gap: 22px; } .pcol { gap: 22px; }
 .card { padding: 18px 20px 20px; } .rr .card h2 { margin: 0 0 6px; font-size: 22px; text-align: center; } .card .sk-key { justify-content: center; margin-bottom: 10px; } .st-tabs { text-align: center; } .st-tabs button { margin: 0 9px; }
 .sk-r > .sk-l { text-align: right; font-weight: 700; padding-right: 10px; } .st-r .st-l { text-align: right; font-weight: 700; padding-right: 10px; }
 .rr .sk-r > .sk-l.sk-long { font-size: 14px; padding-right: 10px; } .st-r { grid-template-columns: 112px minmax(0, 1fr) 56px 62px; } .st-r.fx { grid-template-columns: 112px minmax(0, 1fr) 60px; } .st-r .st-l { white-space: nowrap; }
-.card, #leaders, #leaderboards, #build-chart, #definitions { border: 1px solid #BCBCBC; }
+.card, #example, #leaders, #leaderboards, #build-chart, #definitions { border: 1px solid #BCBCBC; }
+.ex-in { margin: 0 auto 10px; text-align: center; max-width: 62ch; } #ex-court svg { display: block; width: 100%; height: auto; } #ex-court text { font-family: var(--font); }
+.ex-key { text-align: center; font-size: 13px; color: var(--muted); margin: 6px 0 0; } .ex-key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 5px 0 12px; }
+#ex-steps button { border-bottom: 3px solid transparent; } #ex-text { min-height: 8em; margin: 12px auto 4px; max-width: 66ch; font-size: 17px; } #ex-math { display: block; font-size: 19px; margin-bottom: 3px; } #ex-math:empty { display: none; } #ex-next { margin: 0 0 0 4px; font-size: 15px; }
+.ex-ask { margin: 14px 0 6px; text-align: center; font-size: 14px; color: var(--muted); } #ex-stats { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; max-width: 640px; margin: 0 auto; border-top: 1px solid #c9c9c9; border-bottom: 1px solid #c9c9c9; padding: 7px 0; } #ex-stats b { text-align: right; } #ex-stats button { border: 0; background: none; padding: 0; margin: 0 16px 0 0; cursor: pointer; text-decoration: underline; text-decoration-color: #aaa; text-underline-offset: 3px; } #ex-stats button:hover { text-decoration-color: currentColor; } #ex-stats button[aria-pressed=true] { font-weight: 700; background: var(--ink); color: var(--panel); text-decoration: none; padding: 0 6px; margin: 0 10px 0 -6px; }
+#ex-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } #ex-table th, #ex-table td { text-align: right; padding: 3px 8px; border-bottom: 1px solid #d5d5d5; font-weight: 400; } #ex-table th { font-weight: 700; border-bottom: 1px solid var(--ink); } #ex-table tr > :first-child { text-align: left; padding-left: 0; } #ex-table td i { display: inline-block; width: 7px; height: 13px; margin-right: 9px; vertical-align: -1px; } #ex-table .star td { font-weight: 700; } #ex-table .on { background: var(--track); }
 .rr section > h2 { margin: 2px 0 14px; font-size: 22px; text-align: center; }
 .rr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 30px; } .rr dl { columns: 1; }
 .sk-b, .st-b { background: var(--track); margin: 3px 0; border-left: 2px solid var(--ink); } .sk-b::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 2px; background: var(--ink); }
@@ -95,9 +100,9 @@ body { background: var(--page); } .rr section { margin-top: 26px; } .rr #view-pl
 .sk-key { display: flex; flex-wrap: wrap; gap: 2px 16px; } .sk-key i { display: inline-block; width: 3px; height: 12px; margin-right: 5px; vertical-align: -1px; background: var(--avg); } .sk-key i.bk { background: var(--ink); } .sk-key i.rp { width: 80px; margin: 0 5px; background: linear-gradient(90deg, #D9705C, #EB9D5C, #F4CF6B, #B3CC7A, #64AD76); }
 @media (max-width: 860px) {
   .rr .sk-l.sk-long { font-size: 15px; white-space: normal; }
-  .card, #leaders, #leaderboards, #build-chart, #definitions { padding: 14px 12px 16px; }
+  .card, #example, #leaders, #leaderboards, #build-chart, #definitions { padding: 14px 12px 16px; }
   .rr { padding: 0 14px 40px; } .rr h1 { font-size: 30px; } .rr-find { width: 100%; } .rr select, .rr input { font-size: 16px; }
-  .rr-grid { grid-template-columns: minmax(0, 1fr); } .sk-r > .sk-l, .rr .sk-r > .sk-l.sk-long, .st-r .st-l { padding-right: 7px; } .st-r { grid-template-columns: 106px minmax(0, 1fr) 42px 48px; } .st-r.fx { grid-template-columns: 106px minmax(0, 1fr) 48px; }
+  .rr-grid { grid-template-columns: minmax(0, 1fr); }   #ex-stats { grid-template-columns: 1fr; gap: 1px; } #ex-stats b { text-align: left; margin-top: 5px; } #ex-stats button { padding: 4px 0; } #ex-stats button[aria-pressed=true] { padding: 4px 6px; } #ex-table th, #ex-table td { padding: 4px 5px; } #ex-table td:first-child { white-space: nowrap; } #ex-steps button { margin: 0 5px; } .sk-r > .sk-l, .rr .sk-r > .sk-l.sk-long, .st-r .st-l { padding-right: 7px; } .st-r { grid-template-columns: 106px minmax(0, 1fr) 42px 48px; } .st-r.fx { grid-template-columns: 106px minmax(0, 1fr) 48px; }
   .rr-tools select { max-width: 100%; } .rr-tools label { min-width: 0; max-width: 100%; } .rr-grid { grid-template-columns: minmax(0, 1fr); } #player-card { grid-template-columns: minmax(0, 1fr); } .rr dl { columns: 1; } .rr .rr-who .rr-name { font-size: 32px; }
   .bd-r { grid-template-columns: 26px 150px minmax(0, 1fr); min-height: 38px; } .bd-r a { white-space: normal; line-height: 1.15; } .bd-r a small { display: block; margin: 0; }
   .sk-r { grid-template-columns: 150px minmax(0, 1fr) 50px 38px; min-height: 32px; } .st-r { grid-template-columns: 102px minmax(0, 1fr) 42px 48px; } .st-r.fx { grid-template-columns: 102px minmax(0, 1fr) 50px; }
@@ -108,7 +113,7 @@ body { background: var(--page); } .rr section { margin-top: 26px; } .rr #view-pl
 <main class="rr">
   <header class="rr-top">
     <div><h1 id="title"><a href="#">Rebounding Repo</a></h1></div>
-    <nav class="rr-nav" aria-label="Sections"><a href="#player">Player</a><a href="#leaders">Leaders</a><a href="#leaderboards">Leaderboards</a><a href="#build-chart">Chart</a><a href="#definitions">Definitions</a></nav>
+    <nav class="rr-nav" aria-label="Sections"><a href="#player">Player</a><a href="#example">Example</a><a href="#leaders">Leaders</a><a href="#leaderboards">Leaderboards</a><a href="#build-chart">Chart</a><a href="#definitions">Definitions</a></nav>
   </header>
   <p class="rr-sub"><span class="rr-by">By <a href="https://noahgamza.github.io/">Noah Gamza</a>.</span> Attempting to define rebounding metrics through 574 games of NBA tracking data from the 2025-26 season, covering 289 players with at least 200 rebounding chances on both ends.</p>
   <div class="rr-tools rr-pick" id="player">
@@ -128,6 +133,19 @@ body { background: var(--page); } .rr section { margin-top: 26px; } .rr #view-pl
   </div>
 
   <div id="view-home">
+  <section id="example">
+    <h2>The model on one play</h2>
+    <p class="ex-in">Knicks vs. Lakers, February 1, 2026, about seven and a half minutes left in the fourth quarter. LeBron James misses a three and Josh Hart gets the rebound. Each percentage is that player's chance of getting the rebound.</p>
+    <div class="st-tabs" id="ex-steps"><button type="button" data-play="1">Play it</button><button type="button" data-k="0">1. Release</button><button type="button" data-k="1">2. Rim</button><button type="button" data-k="2">3. Bounce</button><button type="button" data-k="3">4. Rebound</button></div>
+    <p class="ex-ask">Click a stat to see how it works on this play.</p>
+    <div id="ex-stats"></div>
+    <div id="ex-text" aria-live="polite"><b id="ex-math"></b><span id="ex-say"></span> <button type="button" id="ex-next" class="rr-more" hidden>Next stat</button></div>
+    <div id="ex-court"></div>
+    <p class="ex-key"><i style="background:#552583"></i>Lakers, on offense <i style="background:#006BB6"></i>Knicks, on defense <i style="background:#e8862a"></i>Ball</p>
+    <div id="ex-table"></div>
+    <p class="rr-note">These are the model's actual numbers for the play, from a version that never saw this game. The model only gives a chance at the release, the rim and the bounce, so there are no percentages after that.</p>
+  </section>
+
   <section id="leaders">
     <h2>League leaders</h2>
     <div class="rr-grid" data-draw="leaders"></div>
@@ -771,6 +789,104 @@ var dash = (function () {
     Array.prototype.forEach.call(list.children, function (li, i) { li.setAttribute('aria-selected', i === at ? 'true' : 'false'); });
     find.setAttribute('aria-activedescendant', 'hit-' + at);
   });
+
+  // ---- example play: one possession, three moments -------------------------------
+  var PLAY = {"t":[0,200,400,600,800,1000,1200,1400,1600,1800,2016,2216,2416,2616],"b":[[43.19,21.07,9.1],[40.02,18.4,12.5],[36.86,15.7,14.6],[33.74,13.06,15.5],[30.7,10.44,15.0],[27.69,7.86,13.4],[24.78,5.31,10.5],[26.99,4.28,10.7],[29.25,4.84,10.6],[31.34,5.55,9.2],[33.6,6.27,6.3],[35.61,6.91,2.4],[37.13,7.3,2.2],[38.33,7.46,4.7]],"p":[{"n":"Josh Hart","o":0,"s":0,"g":1,"p":[12.64,38.3,80.34],"x":[32.82,32.29,31.97,31.51,31.02,30.57,30.34,30.14,29.95,29.96,31.3,33.14,35.0,37.04],"y":[22.46,22.05,20.95,19.88,18.78,17.1,15.61,13.98,12.82,11.26,9.56,8.58,7.77,7.67],"l":"Hart","d":0},{"n":"Karl-Anthony Towns","o":0,"s":0,"g":0,"p":[10.44,2.02,4.47],"x":[40.88,42.0,43.34,44.54,45.23,46.05,46.78,47.35,47.55,47.75,47.81,47.63,47.41,47.2],"y":[17.41,18.06,18.68,19.12,19.41,19.64,19.84,20.2,20.61,21.01,21.95,22.75,23.76,24.95],"l":"Towns","d":1},{"n":"Marcus Smart","o":1,"s":0,"g":0,"p":[0.85,0.55,0.2],"x":[5.29,5.5,5.91,6.42,6.83,7.24,7.88,8.48,9.07,9.72,10.24,10.47,10.7,10.63],"y":[29.4,28.94,28.52,28.1,27.92,27.74,27.59,27.47,27.44,27.45,27.37,27.91,28.46,29.76],"l":"Smart","d":0},{"n":"Gabe Vincent","o":1,"s":0,"g":0,"p":[2.24,4.37,3.42],"x":[1.28,1.6,1.85,3.06,4.61,6.91,9.33,12.07,14.24,16.23,19.47,22.22,25.07,27.91],"y":[9.2,8.55,7.98,7.02,6.18,5.14,4.11,2.71,1.11,-0.7,-1.82,-1.84,-1.7,-0.74],"l":"Vincent","d":2},{"n":"Mitchell Robinson","o":0,"s":0,"g":0,"p":[24.93,39.91,6.99],"x":[22.4,22.05,22.01,21.9,21.9,21.9,21.9,21.9,22.28,22.65,23.05,23.25,23.58,23.91],"y":[19.97,18.67,17.74,16.71,15.68,15.68,15.68,15.68,15.93,16.18,16.94,17.56,18.42,19.57],"l":"Robinson","d":0},{"n":"Deandre Ayton","o":1,"s":0,"g":0,"p":[4.08,2.91,0.69],"x":[18.82,18.93,19.1,19.21,19.34,19.46,19.59,19.59,19.99,19.99,19.99,19.99,19.99,19.99],"y":[27.49,26.56,25.81,25.29,25.52,25.76,25.99,25.99,27.03,27.03,27.03,27.03,27.03,27.03],"l":"Ayton","d":3,"h":1600},{"n":"Landry Shamet","o":0,"s":0,"g":0,"p":[12.1,5.56,0.19],"x":[17.55,17.37,17.18,16.77,16.37,15.62,15.29,14.72,14.17,13.48,12.32,11.24,10.42,9.4],"y":[20.92,20.4,19.87,19.69,19.5,19.55,20.19,21.0,21.99,22.93,24.28,25.73,26.61,26.81],"l":"Shamet","d":3},{"n":"Tyler Kolek","o":0,"s":0,"g":0,"p":[30.94,5.32,1.96],"x":[20.63,19.42,18.04,16.4,14.75,13.42,12.55,12.76,13.38,14.39,14.8,14.8,14.81,14.76],"y":[9.01,8.33,7.98,7.68,7.34,6.9,5.83,4.14,2.95,1.98,1.75,2.09,2.42,3.23],"l":"Kolek","d":0},{"n":"Luka Don\u010di\u0107","o":1,"s":0,"g":0,"p":[0.49,0.42,0.25],"x":[30.28,29.85,29.42,29.11,28.94,28.93,28.95,28.92,28.89,29.0,29.17,29.42,29.55,29.6],"y":[40.79,40.86,40.93,41.41,41.94,42.91,43.68,44.49,45.56,46.5,47.51,48.74,49.64,50.93],"l":"Don\u010di\u0107","d":1},{"n":"LeBron James","o":1,"s":1,"g":0,"p":[1.29,0.64,1.51],"x":[44.22,44.1,43.97,44.31,44.72,45.4,46.22,46.79,47.5,47.78,47.85,47.73,47.24,47.0],"y":[21.1,21.19,21.29,21.76,22.34,22.97,23.64,24.35,25.21,25.92,26.41,27.39,28.84,30.43],"l":"James","d":0}],"f":1200};
+  (function () {
+    var F = 14, TOP = 2.4, DEEP = 47, svg = d3.select('#ex-court').append('svg').attr('viewBox', '-6 0 712 ' + (DEEP + TOP) * F).attr('role', 'img').attr('aria-label', 'Half court with all ten players and their chance of getting the rebound');
+    var X = function (v) { return v * F; }, Y = function (v) { return (v + TOP) * F; }, nw = matchMedia('(max-width: 860px)').matches, fs = nw ? 21 : 14, STAGE = [0, PLAY.f, PLAY.f + 200, PLAY.t[PLAY.t.length - 1]], raf = null, cur = null;
+    var g = svg.append('g').attr('fill', 'none').attr('stroke', '#a9a9a9').attr('stroke-width', 1.5);
+    g.append('path').attr('d', 'M0 ' + Y(DEEP) + 'V' + Y(0) + 'H700V' + Y(DEEP) + 'M0 ' + (Y(DEEP) - 1) + 'H700');
+    g.append('rect').attr('x', X(17)).attr('y', Y(0)).attr('width', X(16)).attr('height', X(19));
+    g.append('circle').attr('cx', X(25)).attr('cy', Y(19)).attr('r', X(6));
+    g.append('path').attr('d', 'M' + X(3) + ' ' + Y(0) + 'V' + Y(14.2) + 'A' + X(23.75) + ' ' + X(23.75) + ' 0 0 0 ' + X(47) + ' ' + Y(14.2) + 'V' + Y(0));
+    g.append('path').attr('d', 'M' + X(22) + ' ' + Y(4) + 'H' + X(28)).attr('stroke', '#555').attr('stroke-width', 3);
+    g.append('circle').attr('cx', X(25)).attr('cy', Y(5.25)).attr('r', X(0.75)).attr('stroke', '#c8501e').attr('stroke-width', 2.5);
+    var star = PLAY.p.find(function (p) { return p.g; }), COL = ['#006BB6', '#552583'];
+    var trail = svg.append('path').attr('fill', 'none').attr('stroke', '#006BB6').attr('stroke-width', 2.5).attr('stroke-dasharray', '3 5').attr('opacity', .7);
+    var dots = svg.append('g').selectAll('g').data(PLAY.p.slice().sort(function (a, b) { return a.g - b.g; })).join('g');
+    dots.append('circle').attr('fill', function (p) { return COL[p.o]; }).attr('stroke', function (p) { return p.g ? '#F58426' : '#fff'; }).attr('stroke-width', function (p) { return p.g ? 3.5 : 1.5; });
+    dots.append('text').attr('font-size', fs).attr('font-weight', function (p) { return p.g ? 700 : 400; }).attr('fill', '#141414').attr('stroke', 'var(--panel)').attr('stroke-width', 4).attr('paint-order', 'stroke').attr('stroke-linejoin', 'round');
+    var over = svg.insert('g', function () { return dots.node().parentNode; }), notes = svg.append('g');
+    var ball = svg.append('circle').attr('fill', '#e8862a').attr('stroke', '#5a2d0c').attr('stroke-width', 1.5);
+    function at(a, t) { var T = PLAY.t, i = 0; while (i < T.length - 2 && T[i + 1] < t) i++; var u = Math.max(0, Math.min(1, (t - T[i]) / (T[i + 1] - T[i]))); return a[i] + (a[i + 1] - a[i]) * u; }
+    var bx = PLAY.b.map(function (b) { return b[0]; }), by = PLAY.b.map(function (b) { return b[1]; }), bz = PLAY.b.map(function (b) { return b[2]; });
+    function draw(t) {
+      var k = t < STAGE[1] ? 0 : t < STAGE[2] ? 1 : t < STAGE[3] ? 2 : 3, loose = t > STAGE[2];   // the model's last number is 0.2 s after the rim, so no numbers after that
+      dots.each(function (p) {
+        var x = X(at(p.x, t)), y = Y(at(p.y, t)), v = k === 3 ? (p.g ? 100 : 0) : p.p[k], r = F * (0.75 + 1.7 * Math.sqrt(Math.min(loose ? p.p[2] : v, 80) / 100)), n = d3.select(this), tx = n.select('text');
+        n.attr('display', p.h && t > p.h ? 'none' : null).attr('opacity', !cur || cur.f.indexOf(p.l) >= 0 ? 1 : 0.22);
+        n.select('circle').attr('cx', x).attr('cy', y).attr('r', r);
+        tx.text(nw && (cur ? cur.f.indexOf(p.l) < 0 : p.p[Math.min(k, 2)] < 7 && !p.g) ? '' : loose ? p.l : p.l + ' ' + (v < 1 ? '<1' : Math.round(v)) + '%').attr('text-anchor', p.d < 2 ? 'middle' : p.d === 2 ? 'start' : 'end')
+          .attr('x', p.d === 2 ? x + r + 4 : p.d === 3 ? x - r - 4 : x).attr('y', p.d === 0 ? y + r + fs : p.d === 1 ? y - r - 4 : y + fs * 0.35);
+        if (p.d < 2) { var half = tx.node().getComputedTextLength() / 2; tx.attr('x', Math.max(half + 2, Math.min(698 - half, x))); }
+      });
+      ball.attr('cx', X(at(bx, t))).attr('cy', Y(at(by, t))).attr('r', 5 + at(bz, t) * 0.35);
+      var pts = PLAY.t.filter(function (q) { return q < t; }).concat([t]); trail.attr('d', d3.line()(pts.map(function (q) { return [X(at(star.x, q)), Y(at(star.y, q))]; })));
+      over.selectAll('*').remove(); notes.selectAll('*').remove();
+      if (cur) marks(t);
+      if (draw.k !== k) {
+        draw.k = k;
+        document.querySelectorAll('#ex-table [data-c]').forEach(function (c) { c.className = +c.dataset.c === k ? 'on' : ''; });
+      }
+      if (!cur && say.k !== k) { say.k = k; say('', ['LeBron lets it go. Hart is 19 feet from the rim and has a 13% chance. Tyler Kolek is the closest to the rim and has the best chance at 31%, with Mitchell Robinson at 25%. This is initial positioning.', 'While the ball is in the air, Hart moves in to 12 feet and his chance triples to 38%. Robinson moves in too and is up to 40%. Kolek leaves the paint for Gabe Vincent and drops to 5%. This is jockeying.', 'The ball comes off toward Hart\'s side, so he jumps to 80% and Robinson falls to 7%. This is the last number the model gives, 0.2 seconds after the ball hits the rim.', 'Hart runs it down and gets the rebound. The model had him at 80%, so he gets credit for the other 20%. This is conversion.'][k]); press(k); }
+    }
+    // what each stat looks at: f = who matters, a > b = the moments it covers, rim = distance to the rim, ring = 3 ft around him, link = distance between two players
+    var ST = [
+      ['Positioning', [{ n: 'Expected rebounds', f: ['Hart'], a: 0, b: 0, rim: 'Hart' }]],
+      ['Jockeying', [{ n: 'Position gained', f: ['Hart'], a: 0, b: 1, rim: 'Hart' }, { n: 'Position denied', f: ['Shamet', 'Ayton', 'Kolek', 'Vincent'], a: 0, b: 1, link: ['Shamet', 'Ayton'], link2: ['Kolek', 'Vincent'] }, { n: 'Crash', f: ['Vincent'], a: 0, b: 1, rim: 'Vincent', path: 'Vincent' }, { n: 'Box-out', f: ['Kolek', 'Vincent'], a: 0, b: 2, ring: 'Kolek', link: ['Kolek', 'Vincent'] }]],
+      ['Conversion', [{ n: 'Bounce luck', f: ['Hart'], a: 1, b: 2 }, { n: 'Balls reached', f: ['Hart'], a: 2, b: 2416, ring: 'Hart' }, { n: 'Balls secured', f: ['Hart'], a: 2416, b: 3, ring: 'Hart' }, { n: 'Conversion skill', f: ['Hart'], a: 2, b: 3 }]],
+      ['Overall', [{ n: 'Rebounds over expected', f: ['Hart'], a: 0, b: 3 }, { n: 'Team value', f: ['Hart', 'Towns', 'Robinson', 'Shamet', 'Kolek'], a: 0, b: 3 }]]
+    ];
+    var SAY = { 'Expected rebounds': 'Hart: 13% | This is his chance when the shot goes up, based on where all ten players are standing. From this spot he\'d be expected to get about 13 of every 100.', 'Position gained': 'Hart: 13% to 38% = +26 | How much his chance goes up while the ball is in the air. Players who start with his chance only gain about 1 point on average, so he\'s about 25 points better than expected here.', 'Position denied': 'Shamet\'s man: 4% to 3% = −1 | The same idea, but for the man he\'s guarding, who is the closest Laker within 10 feet at the release. For Shamet that\'s Ayton, who loses 1 point. Kolek ends up on Vincent, but he was 19 feet away when the shot went up, so Vincent isn\'t his man for this stat.', 'Crash': 'Vincent: 24 ft to 16 ft in 1.2 seconds | An offensive player who starts at least 8 feet from the rim, moves at least 3 feet toward it, and is within 22 feet when the ball gets there. Vincent moves 8 feet, so it counts. His speed is 6.9 feet per second and his chance goes from 2% to 4%.', 'Box-out': 'Kolek on Vincent: not a box-out | The defender has to be within 3 feet of his man (the circle), and between him and the rim, for at least 0.4 seconds. Kolek gets there right as the ball bounces but only holds it for about 0.2. Vincent was crashing, so this counts against Kolek\'s find rate.', 'Bounce luck': 'Hart: 38% to 80% = +42 | How much his chance changes because of where the ball comes off the rim. It comes off toward his side. That\'s luck, so he doesn\'t get credit for it as a skill.', 'Balls reached': 'Hart gets within 3 feet of the ball | The circle is 3 feet around him. He reaches a ball if he\'s one of the first to have it inside the circle and low enough to grab. No one else is close on this one.', 'Balls secured': 'Hart: reached it and got it | Of the balls he reaches, how often he comes away with it. Over the season, that\'s compared with players who had the same height, distance and crowd around the ball.', 'Conversion skill': 'Hart: 80% to 100% = +20 | How much he beats his chance after the bounce. He was already likely to get this one, so he only gets the last 20. If he had missed it, he\'d have lost 80.', 'Rebounds over expected': 'Hart: 100% − 13% = +87 | The whole play in one number: he got a rebound he had a 13% chance at when the shot went up. That\'s 26 from position gained, 42 from the bounce, and 20 from conversion.', 'Team value': 'Knicks: 91% to 100% = +9 | The five Knicks\' chances add up to 91% at the release. They get the rebound, so the team is 9 points better than expected. Over the season, each player\'s share accounts for the other nine on the floor.' };
+    function who(l) { return PLAY.p.find(function (p) { return p.l === l; }); }
+    function note(x, y, txt) { notes.append('text').attr('x', x).attr('y', y).attr('text-anchor', 'middle').attr('font-size', fs).attr('font-weight', 700).attr('fill', '#141414').attr('stroke', 'var(--panel)').attr('stroke-width', 5).attr('paint-order', 'stroke').text(txt); }
+    function marks(t) {
+      function pt(l) { var p = who(l); return [at(p.x, t), at(p.y, t)]; }
+      function line(a, b, up) { var d = Math.hypot(a[0] - b[0], a[1] - b[1]); over.append('line').attr('x1', X(a[0])).attr('y1', Y(a[1])).attr('x2', X(b[0])).attr('y2', Y(b[1])).attr('stroke', '#141414').attr('stroke-width', 1.5); var close = d < 5; note(X((a[0] + b[0]) / 2) - (close ? 62 : 0), Y((a[1] + b[1]) / 2) + 5, d.toFixed(d < 10 ? 1 : 0) + ' ft'); }
+      if (cur.rim) line(pt(cur.rim), [25, 5.25]);
+      if (cur.link) line(pt(cur.link[0]), pt(cur.link[1]));
+      if (cur.link2) line(pt(cur.link2[0]), pt(cur.link2[1]));
+      if (cur.ring) { var c = pt(cur.ring); over.append('circle').attr('cx', X(c[0])).attr('cy', Y(c[1])).attr('r', X(3)).attr('fill', 'rgba(245,132,38,.16)').attr('stroke', '#F58426').attr('stroke-width', 2); }
+      if (cur.path) { var q = who(cur.path); over.append('path').attr('fill', 'none').attr('stroke', COL[q.o]).attr('stroke-width', 2.5).attr('stroke-dasharray', '3 5').attr('d', d3.line()(PLAY.t.filter(function (z) { return z < t; }).concat([t]).map(function (z) { return [X(at(q.x, z)), Y(at(q.y, z))]; }))); }
+    }
+    function say(m, w) { document.getElementById('ex-math').textContent = m; document.getElementById('ex-say').textContent = w; }
+    function press(k) { document.querySelectorAll('#ex-steps [data-k]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.k === k ? 'true' : 'false'); }); }
+    var list = document.getElementById('ex-stats'), all = [], nextB = document.getElementById('ex-next');
+    function when(z) { return z < 4 ? STAGE[z] : z; }
+    function clearStat() { cur = null; say.k = null; nextB.hidden = true; all.forEach(function (o) { o.el.setAttribute('aria-pressed', 'false'); }); }
+    function show(o) {
+      stop(); clearStat(); cur = o; o.el.setAttribute('aria-pressed', 'true'); press(-1); nextB.hidden = false; nextB.textContent = all.indexOf(o) === all.length - 1 ? 'Back to the first stat' : 'Next: ' + all[all.indexOf(o) + 1].n;
+      var w = SAY[o.n].split(' | '); say(w[0], w[1] || '');
+      trail.attr('display', o.f.indexOf('Hart') >= 0 && !o.path ? null : 'none');
+      var a = when(o.a), b = when(o.b); draw(a); if (b > a) hold(cur.link2 ? 2200 : 700, function () { run(a, b, (b - a) * 1.6); });
+    }
+    ST.forEach(function (g) {
+      list.appendChild(ce('b', null, g[0])); var d = ce('div');
+      g[1].forEach(function (o) { var b = ce('button', null, o.n); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); o.el = b; all.push(o); b.addEventListener('click', function () { show(o); }); d.appendChild(b); d.appendChild(document.createTextNode(' ')); });
+      list.appendChild(d);
+    });
+    nextB.addEventListener('click', function () { show(all[(all.indexOf(cur) + 1) % all.length]); });
+    var tb = document.getElementById('ex-table'), t = ce('table'), hd = ce('tr');
+    ['Player', 'Release', 'Rim', 'Bounce', 'Result'].forEach(function (h, i) { var c = ce('th', null, h); if (i) c.dataset.c = i - 1; hd.appendChild(c); }); t.appendChild(hd);
+    PLAY.p.slice().sort(function (a, b) { return b.p[2] - a.p[2]; }).forEach(function (p) {
+      var r = ce('tr', p.g ? 'star' : ''), n = ce('td'), i = ce('i'); i.style.background = COL[p.o]; n.appendChild(i); n.appendChild(document.createTextNode(nw ? p.l : p.n + (p.s ? ' (shooter)' : ''))); r.appendChild(n);
+      p.p.forEach(function (v, j) { var c = ce('td', null, v < 1 ? '<1%' : Math.round(v) + '%'); c.dataset.c = j; r.appendChild(c); }); var gc = ce('td', null, p.g ? 'Got it' : ''); gc.dataset.c = 3; r.appendChild(gc); t.appendChild(r);
+    });
+    tb.appendChild(t);
+    function stop() { if (raf) cancelAnimationFrame(raf); raf = null; }
+    function run(from, to, ms, then) { var s = null; (function f(now) { if (s === null) s = now; var u = Math.min(1, (now - s) / ms); draw(from + (to - from) * u); if (u < 1) raf = requestAnimationFrame(f); else { raf = null; if (then) then(); } })(performance.now()); }
+    function hold(ms, then) { var s = performance.now(); (function f(now) { if (now - s < ms) raf = requestAnimationFrame(f); else then(); })(s); }
+    var end = PLAY.t[PLAY.t.length - 1];
+    document.querySelectorAll('#ex-steps button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        stop(); clearStat(); trail.attr('display', null);
+        if (b.dataset.k) { draw(STAGE[+b.dataset.k]); return; }
+        draw(0); hold(1000, function () { run(0, STAGE[1], 2600, function () { hold(1600, function () { run(STAGE[1], STAGE[2], 400, function () { hold(2200, function () { run(STAGE[2], end, 2400); }); }); }); }); });
+      });
+    });
+    draw(0);
+  })();
 
   // ---- which page to show ----------------------------------------------------
   var pickEl = document.getElementById('pick'), cmpEl = document.getElementById('cmp');
