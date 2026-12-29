@@ -253,6 +253,16 @@
     <h2>Baseball</h2>
     <div class="grid">
       <div class="card">
+        <div class="top-row"><h3><a href="https://ngsportsanalytics.substack.com/p/statcasts-xwoba-still-doesnt-properly" target="_blank" rel="noopener">Speed-Aware xwOBA (saxwOBA)</a></h3></div>
+        <p class="desc">Statcast's xwOBA still doesn't properly value a batter's speed. Built a speed-aware xwOBA with XGBoost on 2023-2026 batted balls, tested on 2026, and compared it with Statcast's version.</p>
+        <a class="go" href="https://ngsportsanalytics.substack.com/p/statcasts-xwoba-still-doesnt-properly" target="_blank" rel="noopener">Read write-up →</a>
+      </div>
+      <div class="card">
+        <div class="top-row"><h3><a href="https://noahgamzashiny.shinyapps.io/speed-xwoba-leaderboard/" target="_blank" rel="noopener">saxwOBA Leaderboard</a></h3></div>
+        <p class="desc">Interactive leaderboard comparing Statcast's xwOBA with the speed-aware saxwOBA, so you can see how adding sprint speed changes player and team values.</p>
+        <a class="go" href="https://noahgamzashiny.shinyapps.io/speed-xwoba-leaderboard/" target="_blank" rel="noopener">Open app →</a>
+      </div>
+      <div class="card">
         <div class="top-row"><h3><a href="https://noahgamzashiny.shinyapps.io/flightscope/" target="_blank" rel="noopener">Hamptons League Scout</a></h3></div>
         <p class="desc">Flight Scope data tracking &amp; analytics for the Hamptons Collegiate Baseball League.</p>
         <a class="go" href="https://noahgamzashiny.shinyapps.io/flightscope/" target="_blank" rel="noopener">Open app →</a>
@@ -287,12 +297,12 @@
         <p class="desc">Example of visuals built around shot-frequency and shooting-tendency for Temple Women's Basketball scouting process. Opponent identity anonymized as to not disclose unwanted information.</p>
         <a class="go" href="opponent-scout-visuals.html">View visuals →</a>
       </div>
-            <div class="card">
+      <div class="card">
         <div class="top-row"><h3><a href="https://substack.com/@ngsportsanalytics/note/p-219605391?r=3zz0fq&amp;utm_source=notes-share-action&amp;utm_medium=web" target="_blank" rel="noopener">NBA Teams Are Not Yet Maximizing Challenge Value</a></h3></div>
         <p class="desc">An investigation into how NBA teams deployed challenges during the 2025-2026 NBA Regular Season.</p>
         <a class="go" href="https://substack.com/@ngsportsanalytics/note/p-219605391?r=3zz0fq&amp;utm_source=notes-share-action&amp;utm_medium=web" target="_blank" rel="noopener">Read write-up →</a>
       </div>
-            <div class="card">
+      <div class="card">
         <div class="top-row"><h3><a href="assets/Player-A-Scouting-Report.pdf" target="_blank" rel="noopener">Player Scouting Report (Anonymized)</a></h3></div>
         <p class="desc">Sample college basketball scouting report on a high-major wing: traditional and advanced stats, film-based notes, fit projection, and analysis done in R (player-similarity clustering and a percentile radar plot). Player and team anonymized.</p>
         <a class="go" href="assets/Player-A-Scouting-Report.pdf" target="_blank" rel="noopener">View report →</a>
@@ -315,25 +325,10 @@
         <h3>Umpire Chart — Bucks vs. Breakers</h3>
         <p class="desc">Called-pitch chart from the HCBL matchup on 7/26, catcher's view.</p>
       </a>
-      <a class="card" href="visuals/drew-stevens-long-range-fg.png" target="_blank" rel="noopener">
-        <img class="visual-thumb" src="visuals/drew-stevens-long-range-fg.png" alt="Long range field goal percentage comparison chart">
-        <h3>Drew Stevens — Long-Range FG%</h3>
-        <p class="desc">Benchmarking 50+ yard field goal percentage against the field.</p>
-      </a>
-      <a class="card" href="visuals/drew-stevens-draft-zscore-density.png" target="_blank" rel="noopener">
-        <img class="visual-thumb" src="visuals/drew-stevens-draft-zscore-density.png" alt="Density plot of drafted vs undrafted kickers by z-score">
-        <h3>Drew Stevens — Draft Z-Score Density</h3>
-        <p class="desc">Where a kicker's college-production z-score lands relative to drafted vs. undrafted outcomes.</p>
-      </a>
       <a class="card" href="visuals/luke-weaver-pitch-location.png" target="_blank" rel="noopener">
         <img class="visual-thumb" src="visuals/luke-weaver-pitch-location.png" alt="Luke Weaver pitch location by category, colored by pitch type">
         <h3>Luke Weaver — Pitch Location by Category</h3>
         <p class="desc">Whiffs, chases, and high-Decision-Quality swings (DQ &gt; 0.75), colored by pitch type — from the BDR swing decision model.</p>
-      </a>
-                 <a class="card" href="visuals/Jtendecy.png" target="_blank" rel="noopener">
-        <img class="visual-thumb" src="visuals/Jtendecy.png" alt="Country bias in diving judges at the Sydney Olympics">
-        <h3>Judging Bias</h3>
-        <p class="desc">Country bias in diving judges at the Sydney Olympics 2000.</p>
       </a>
       <a class="card" href="visuals/nba%20challenges.png" target="_blank" rel="noopener">
         <img class="visual-thumb" src="visuals/nba%20challenges.png" alt="NBA challenge timing chart">
@@ -350,13 +345,13 @@
         <h3>NBA Wins Gained by Challenges</h3>
         <p class="desc">A radial plot examining the results of NBA team challenge deployment.</p>
       </a>
-      <a class="card" href="visuals/Nfl%20covid%20p2.png" target="_blank" rel="noopener">
-        <img class="visual-thumb" src="visuals/Nfl%20covid%20p2.png" alt="NFL COVID absences and defensive performance">
-        <h3>NFL COVID Absences</h3>
-        <p class="desc">How NFL COVID absences affected defensive performance.</p>
+           <a class="card" href="visuals/power_rankings.jpg" target="_blank" rel="noopener">
+        <img class="visual-thumb" src="visuals/power_rankings.jpg" alt="NBA franchise outlook rankings for all 30 teams, scored out of 50">
+        <h3>NBA Franchise Outlook Rankings</h3>
+        <p class="desc">All 30 teams scored out of 50 across current roster, draft capital, future roster outlook, flexibility, and front office faith (rankings as of 12.8/26).</p>
       </a>
-      <a class="card" href="visuals/nwhl%20visual.png" target="_blank" rel="noopener">
-        <img class="visual-thumb" src="visuals/nwhl%20visual.png" alt="NWHL shot map over a rink">
-        <h3>NWHL Rink Visual</h3>
-        <p class="desc">An NWHL shot map over a rink.</p>
+      <a class="card" href="visuals/Nba%20franchise%20value%20breakdown.jpg" target="_blank" rel="noopener">
+        <img class="visual-thumb" src="visuals/Nba%20franchise%20value%20breakdown.jpg" alt="NBA franchise outlook category breakdown bars for all 30 teams">
+        <h3>Franchise Outlook — Category Breakdown</h3>
+        <p class="desc">The same rankings split into five category grades out of 10, showing how each team scores on each category (rankings as of 12.8/26).</p>
       </a>
