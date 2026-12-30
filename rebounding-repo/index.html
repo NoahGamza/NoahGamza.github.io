@@ -99,7 +99,7 @@ body { background: var(--page); } .rr section { margin-top: 26px; } .rr #view-pl
 .sk-r { grid-template-columns: 208px minmax(0, 1fr) 54px 42px; } .rr .sk-l.sk-long { font-size: 14.5px; white-space: nowrap; padding-right: 0; }
 .sk-key { display: flex; flex-wrap: wrap; gap: 2px 16px; } .sk-key i { display: inline-block; width: 3px; height: 12px; margin-right: 5px; vertical-align: -1px; background: var(--avg); } .sk-key i.bk { background: var(--ink); } .sk-key i.rp { width: 80px; margin: 0 5px; background: linear-gradient(90deg, #D9705C, #EB9D5C, #F4CF6B, #B3CC7A, #64AD76); }
 /* example play, kept small */
-#ex-pop { pointer-events: none; } #ex-pop text { opacity: 0; transition: opacity .25s; transform-box: fill-box; transform-origin: center; } #ex-pop.on text { opacity: 1; animation: ex-slam .38s cubic-bezier(.2, 1.5, .4, 1) .12s both; } #ex-pop.on text + text { animation-delay: .42s; } @keyframes ex-slam { from { opacity: 0; transform: scale(2.4); } 45% { opacity: 1; } to { opacity: 1; transform: scale(1); } } #ex-court > svg g { transition: opacity .25s; }
+#ex-pop { pointer-events: none; }
 #ex-steps { margin-bottom: 0; } #ex-court > svg { margin-top: -10px; } #player { scroll-margin-top: 10px; }
 #ex-court { max-width: 500px; margin: 6px auto 0; scroll-margin-top: 12px; } #example .ex-in { max-width: 74ch; font-size: 16px; line-height: 1.4; margin-bottom: 6px; } #example .ex-key { margin: 4px 0 6px; font-size: 14px; }
 #ex-text { min-height: 5.6em; margin: 6px auto 4px; font-size: 16px; line-height: 1.4; } #ex-math { font-size: 17px; } #ex-stats { margin-bottom: 10px; font-size: 15px; }
@@ -128,7 +128,7 @@ body { background: var(--page); } .rr section { margin-top: 26px; } .rr #view-pl
     <p class="ex-in">Knicks vs. Hawks, Game 1 of the first round, April 18, 2026, about seven minutes left in the second quarter. Mouhamed Gueye misses a three and Josh Hart gets the rebound. Each percentage is that player's chance of getting the rebound.</p>
     <div class="st-tabs" id="ex-steps"><button type="button" data-play="1">Play it</button><button type="button" data-k="0">1. Release</button><button type="button" data-k="1">2. Rim</button><button type="button" data-k="2">3. Bounce</button><button type="button" data-k="3">4. Rebound</button></div>
     <div id="ex-court"><button type="button" id="ex-play" data-play="1" aria-label="Play the clip"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48"/><path d="M37 27L72 48L37 69Z"/></svg></button></div>
-    <p class="ex-key"><i style="background:#C8102E"></i>Hawks, on offense <i style="background:#006BB6"></i>Knicks, on defense <i style="background:#e8862a"></i>Ball</p>
+    <p class="ex-key"><i style="background:#c23b3b"></i>Hawks, on offense <i style="background:#1d6fb8"></i>Knicks, on defense <i style="background:#e8862a"></i>Ball</p>
     <div id="ex-text" aria-live="polite"><b id="ex-math"></b><span id="ex-say"></span> <button type="button" id="ex-next" class="rr-more" hidden>Next stat</button></div>
     <p class="ex-ask">Click a stat to see how it works on this play.</p>
     <div id="ex-stats"></div>
@@ -798,53 +798,42 @@ var dash = (function () {
   });
 
   // ---- example play: one possession, three moments -------------------------------
-  var PLAY = {"t":[0,200,400,600,800,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800],"b":[[43.59,20.7,8.8],[40.77,18.3,12.0],[37.54,15.53,14.2],[34.39,12.79,15.2],[31.29,10.05,14.9],[28.27,7.38,13.3],[25.3,4.7,10.6],[23.67,4.4,12.9],[22.2,4.35,14.6],[20.72,4.31,15.1],[19.29,4.29,14.2],[17.88,4.28,12.2],[16.47,4.27,8.9],[15.9,2.86,6.9],[14.04,3.0,4.7]],"p":[{"n":"Nickeil Alexander-Walker","o":1,"s":0,"g":0,"p":[2.6763,5.9768,1.38],"x":[48.46,48.41,47.84,46.19,44.17,41.8,40.08,39.02,38.18,37.5,36.66,35.84,35.38,35.24,35.26],"y":[4.53,4.54,4.8,5.53,6.26,7.22,7.89,8.31,8.55,8.62,9.02,9.62,10.08,10.9,11.96],"l":"Alexander-Walker","d":1,"ds":[1,1,1,1,1,0,0,0,0,0,0,0,1,1,1]},{"n":"Jonathan Kuminga","o":1,"s":0,"g":0,"p":[2.4982,11.9214,6.7819],"x":[19.42,18.95,19.04,19.17,19.49,19.7,19.89,19.92,19.6,19.3,18.67,17.49,16.49,15.13,13.91],"y":[29.44,26.75,23.94,21.4,18.77,16.72,15.02,13.91,12.86,11.43,9.97,8.48,7.1,6.01,4.97],"l":"Kuminga","d":2,"ds":[2,2,2,3,3,3,3,3,3,3,3,3,3,3,3]},{"n":"Jalen Brunson","o":0,"s":0,"g":0,"p":[14.433,9.7906,0.8152],"x":[25.03,25.38,25.61,25.71,25.72,25.88,26.12,26.41,26.47,26.53,25.96,25.19,24.46,23.49,22.61],"y":[16.44,16.28,16.29,16.47,16.76,17.04,17.38,17.69,17.72,17.75,17.79,17.84,17.95,18.07,18.37],"l":"Brunson","d":1,"ds":[1,1,1,1,1,0,0,0,0,0,0,0,0,0,0]},{"n":"Josh Hart","o":0,"s":0,"g":1,"p":[14.619,33.4337,55.4215],"x":[12.59,13.63,14.4,15.36,16.49,17.66,19.04,20.0,20.43,20.31,19.88,18.56,17.03,15.42,14.01],"y":[15.99,15.06,14.15,13.04,11.91,10.97,10.03,9.5,8.98,8.16,7.42,6.19,5.25,4.7,3.84],"l":"Hart","d":2,"ds":[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]},{"n":"Miles McBride","o":0,"s":0,"g":0,"p":[5.4949,18.6148,21.513],"x":[24.58,23.81,22.67,21.8,21.38,21.4,21.43,21.21,21.03,20.57,19.92,19.16,17.71,16.45,15.51],"y":[24.12,23.74,22.44,20.77,18.62,16.5,14.77,13.15,11.8,10.82,9.94,9.24,8.16,7.0,6.06],"l":"McBride","d":3,"ds":[3,3,3,1,1,1,2,2,2,2,2,2,2,2,2]},{"n":"Karl-Anthony Towns","o":0,"s":0,"g":0,"p":[15.8157,0.7339,0.2227],"x":[39.53,40.18,40.58,41.05,41.17,41.13,41.14,41.21,41.3,41.66,41.91,42.01,42.05,42.17,42.43],"y":[14.78,17.34,19.59,21.63,23.72,25.91,28.11,30.42,32.19,34.03,35.99,37.65,39.41,41.37,42.85],"l":"Towns","d":1,"ds":[1,1,1,0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Dyson Daniels","o":1,"s":0,"g":0,"p":[6.9435,2.9388,0.8579],"x":[24.67,24.86,24.86,24.85,24.85,24.91,24.98,24.87,24.69,24.32,23.9,23.51,23.07,22.61,22.09],"y":[21.36,21.3,21.37,21.45,21.52,21.93,22.54,22.95,23.46,24.06,24.57,24.88,25.19,25.63,26.45],"l":"Daniels","d":1,"ds":[1,1,1,0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Mouhamed Gueye","o":1,"s":1,"g":0,"p":[1.8,0.9819,0.1852],"x":[43.9,43.74,43.63,43.67,43.94,44.42,45.13,46.03,46.67,47.16,47.5,47.06,46.21,45.22,44.3],"y":[21.2,21.15,21.0,21.0,21.36,21.95,22.94,24.32,26.16,28.25,30.35,32.28,34.03,35.45,36.9],"l":"Gueye","d":0,"ds":[0,0,0,1,1,1,1,1,1,1,1,1,1,1,1]},{"n":"Jalen Johnson","o":1,"s":0,"g":0,"p":[2.4049,9.4277,8.9061],"x":[11.19,12.27,13.43,14.69,15.7,16.69,17.67,18.5,19.12,19.12,19.33,19.37,19.18,18.94,18.8],"y":[26.99,25.99,24.58,22.97,21.38,19.72,18.0,16.55,15.2,14.51,14.13,13.72,13.43,13.37,13.4],"l":"Johnson","d":0,"ds":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]},{"n":"Mikal Bridges","o":0,"s":0,"g":0,"p":[33.3145,6.1805,3.9164],"x":[33.67,35.72,37.53,38.7,39.05,39.08,38.31,36.62,35.32,34.59,34.12,34.16,34.19,34.09,33.85],"y":[9.45,8.54,7.81,7.18,6.54,6.7,7.26,7.6,7.91,8.2,8.82,9.41,10.32,11.52,12.68],"l":"Bridges","d":3,"ds":[2,2,2,2,3,3,3,3,3,3,3,3,3,3,3]}],"f":1200};
+  var PLAY = {"t":[0,200,400,600,800,1000,1200,1400,1600,1800,2000,2200,2400,2600,2800],"b":[[43.59,20.7,8.8],[40.77,18.3,12.0],[37.54,15.53,14.2],[34.39,12.79,15.2],[31.29,10.05,14.9],[28.27,7.38,13.3],[25.3,4.7,10.6],[23.67,4.4,12.9],[22.2,4.35,14.6],[20.72,4.31,15.1],[19.29,4.29,14.2],[17.88,4.28,12.2],[16.47,4.27,8.9],[15.9,2.86,6.9],[14.04,3.0,4.7]],"p":[{"n":"Nickeil Alexander-Walker","o":1,"s":0,"g":0,"p":[2.6763,5.9768,1.38],"x":[48.46,48.41,47.84,46.19,44.17,41.8,40.08,39.02,38.18,37.5,36.66,35.84,35.38,35.24,35.26],"y":[4.53,4.54,4.8,5.53,6.26,7.22,7.89,8.31,8.55,8.62,9.02,9.62,10.08,10.9,11.96],"l":"Alexander-Walker","d":3,"ds":[3,3,3,3,3,3,3,3,1,1,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,2,2]},{"n":"Jonathan Kuminga","o":1,"s":0,"g":0,"p":[2.4982,11.9214,6.7819],"x":[19.42,18.95,19.04,19.17,19.49,19.7,19.89,19.92,19.6,19.3,18.67,17.49,16.49,15.13,13.91],"y":[29.44,26.75,23.94,21.4,18.77,16.72,15.02,13.91,12.86,11.43,9.97,8.48,7.1,6.01,4.97],"l":"Kuminga","d":0,"ds":[0,0,0,0,0,0,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]},{"n":"Jalen Brunson","o":0,"s":0,"g":0,"p":[14.433,9.7906,0.8152],"x":[25.03,25.38,25.61,25.71,25.72,25.88,26.12,26.41,26.47,26.53,25.96,25.19,24.46,23.49,22.61],"y":[16.44,16.28,16.29,16.47,16.76,17.04,17.38,17.69,17.72,17.75,17.79,17.84,17.95,18.07,18.37],"l":"Brunson","d":2,"ds":[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]},{"n":"Josh Hart","o":0,"s":0,"g":1,"p":[14.619,33.4337,55.4215],"x":[12.59,13.63,14.4,15.36,16.49,17.66,19.04,20.0,20.43,20.31,19.88,18.56,17.03,15.42,14.01],"y":[15.99,15.06,14.15,13.04,11.91,10.97,10.03,9.5,8.98,8.16,7.42,6.19,5.25,4.7,3.84],"l":"Hart","d":2,"ds":[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]},{"n":"Miles McBride","o":0,"s":0,"g":0,"p":[5.4949,18.6148,21.513],"x":[24.58,23.81,22.67,21.8,21.38,21.4,21.43,21.21,21.03,20.57,19.92,19.16,17.71,16.45,15.51],"y":[24.12,23.74,22.44,20.77,18.62,16.5,14.77,13.15,11.8,10.82,9.94,9.24,8.16,7.0,6.06],"l":"McBride","d":3,"ds":[3,3,3,3,3,1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]},{"n":"Karl-Anthony Towns","o":0,"s":0,"g":0,"p":[15.8157,0.7339,0.2227],"x":[39.53,40.18,40.58,41.05,41.17,41.13,41.14,41.21,41.3,41.66,41.91,42.01,42.05,42.17,42.43],"y":[14.78,17.34,19.59,21.63,23.72,25.91,28.11,30.42,32.19,34.03,35.99,37.65,39.41,41.37,42.85],"l":"Towns","d":3,"ds":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]},{"n":"Dyson Daniels","o":1,"s":0,"g":0,"p":[6.9435,2.9388,0.8579],"x":[24.67,24.86,24.86,24.85,24.85,24.91,24.98,24.87,24.69,24.32,23.9,23.51,23.07,22.61,22.09],"y":[21.36,21.3,21.37,21.45,21.52,21.93,22.54,22.95,23.46,24.06,24.57,24.88,25.19,25.63,26.45],"l":"Daniels","d":2,"ds":[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]},{"n":"Mouhamed Gueye","o":1,"s":1,"g":0,"p":[1.8,0.9819,0.1852],"x":[43.9,43.74,43.63,43.67,43.94,44.42,45.13,46.03,46.67,47.16,47.5,47.06,46.21,45.22,44.3],"y":[21.2,21.15,21.0,21.0,21.36,21.95,22.94,24.32,26.16,28.25,30.35,32.28,34.03,35.45,36.9],"l":"Gueye","d":0,"ds":[0,0,0,0,0,0,1,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]},{"n":"Jalen Johnson","o":1,"s":0,"g":0,"p":[2.4049,9.4277,8.9061],"x":[11.19,12.27,13.43,14.69,15.7,16.69,17.67,18.5,19.12,19.12,19.33,19.37,19.18,18.94,18.8],"y":[26.99,25.99,24.58,22.97,21.38,19.72,18.0,16.55,15.2,14.51,14.13,13.72,13.43,13.37,13.4],"l":"Johnson","d":3,"ds":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]},{"n":"Mikal Bridges","o":0,"s":0,"g":0,"p":[33.3145,6.1805,3.9164],"x":[33.67,35.72,37.53,38.7,39.05,39.08,38.31,36.62,35.32,34.59,34.12,34.16,34.19,34.09,33.85],"y":[9.45,8.54,7.81,7.18,6.54,6.7,7.26,7.6,7.91,8.2,8.82,9.41,10.32,11.52,12.68],"l":"Bridges","d":2,"ds":[2,2,2,2,2,2,2,0,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]}],"f":1200,"c":[429336,429136,428936,428736,428536,428336,428136,427936,427966,427766,427566,427366,427166,426966,426766]};
   (function () {
     var F = 14, TOP = 2.4, DEEP = 32, svg = d3.select('#ex-court').append('svg').attr('viewBox', '-6 0 712 ' + (DEEP + TOP) * F).attr('role', 'img').attr('aria-label', 'Half court with all ten players and their chance of getting the rebound');
-    var X = function (v) { return v * F; }, Y = function (v) { return (v + TOP) * F; }, nw = matchMedia('(max-width: 860px)').matches, fs = nw ? 21 : 17, STAGE = [0, PLAY.f, PLAY.f + 200, PLAY.t[PLAY.t.length - 1]], raf = null, cur = null;
-    var g = svg.append('g').attr('fill', 'none').attr('stroke', '#a9a9a9').attr('stroke-width', 1.5);
+    var X = function (v) { return v * F; }, Y = function (v) { return (v + TOP) * F; }, nw = matchMedia('(max-width: 860px)').matches, fs = nw ? 21 : 17, STAGE = [0, PLAY.f, PLAY.f + 200, PLAY.t[PLAY.t.length - 1]], raf = null, cur = null, R = 11;
+    var g = svg.append('g').attr('fill', 'none').attr('stroke', '#9a9a9a').attr('stroke-width', 1.3);
     g.append('path').attr('d', 'M0 ' + Y(DEEP) + 'V' + Y(0) + 'H700V' + Y(DEEP) + 'M0 ' + (Y(DEEP) - 1) + 'H700');
     g.append('rect').attr('x', X(17)).attr('y', Y(0)).attr('width', X(16)).attr('height', X(19));
     g.append('circle').attr('cx', X(25)).attr('cy', Y(19)).attr('r', X(6));
     g.append('path').attr('d', 'M' + X(3) + ' ' + Y(0) + 'V' + Y(14.2) + 'A' + X(23.75) + ' ' + X(23.75) + ' 0 0 0 ' + X(47) + ' ' + Y(14.2) + 'V' + Y(0));
-    g.append('path').attr('d', 'M' + X(22) + ' ' + Y(4) + 'H' + X(28)).attr('stroke', '#555').attr('stroke-width', 3);
-    g.append('circle').attr('cx', X(25)).attr('cy', Y(5.25)).attr('r', X(0.75)).attr('stroke', '#c8501e').attr('stroke-width', 2.5);
-    var star = PLAY.p.find(function (p) { return p.g; }), COL = ['#006BB6', '#C8102E'];
-    var trail = svg.append('path').attr('fill', 'none').attr('stroke', '#006BB6').attr('stroke-width', 2.5).attr('stroke-dasharray', '3 5').attr('opacity', .7);
+    g.append('path').attr('d', 'M' + X(22) + ' ' + Y(4) + 'H' + X(28)).attr('stroke-width', 2.2);
+    g.append('circle').attr('cx', X(25)).attr('cy', Y(5.25)).attr('r', X(0.75));
+    var star = PLAY.p.find(function (p) { return p.g; }), COL = ['#1d6fb8', '#c23b3b'];
+    var trail = svg.append('path').attr('fill', 'none').attr('stroke', COL[0]).attr('stroke-width', 1.6).attr('stroke-dasharray', '6 4');
     var dots = svg.append('g').selectAll('g').data(PLAY.p.slice().sort(function (a, b) { return a.g - b.g; })).join('g');
-    dots.append('circle').attr('fill', function (p) { return COL[p.o]; }).attr('stroke', function (p) { return p.g ? '#F58426' : '#fff'; }).attr('stroke-width', function (p) { return p.g ? 3.5 : 1.5; });
-    dots.append('text').attr('text-anchor', 'middle').attr('font-size', function (p) { return p.g ? fs * 1.3 : fs; }).attr('font-weight', function (p) { return p.g ? 700 : 400; }).attr('fill', '#141414').attr('stroke', 'var(--panel)').attr('stroke-width', 4).attr('paint-order', 'stroke').attr('stroke-linejoin', 'round');
+    dots.append('circle').attr('fill', function (p) { return COL[p.o]; }).attr('r', R).attr('stroke', function (p) { return p.g ? '#141414' : 'none'; }).attr('stroke-width', 2.5);
+    dots.append('text').attr('class', 'ex-nm').attr('text-anchor', 'middle').attr('font-size', function (p) { return p.g ? fs * 1.3 : fs; }).attr('font-weight', function (p) { return p.g ? 700 : 400; }).attr('fill', '#141414').attr('stroke', 'var(--panel)').attr('stroke-width', 4).attr('paint-order', 'stroke').attr('stroke-linejoin', 'round');
     var over = svg.insert('g', function () { return dots.node().parentNode; }), notes = svg.append('g');
-    var tail = svg.append('path').attr('fill', 'none').attr('stroke', '#e8862a').attr('stroke-width', 3).attr('stroke-linecap', 'round').attr('opacity', .45), shade = svg.append('circle').attr('fill', '#000').attr('opacity', .13), fx = svg.append('g');
-    var ball = svg.append('circle').attr('fill', '#e8862a').attr('stroke', '#5a2d0c').attr('stroke-width', 1.5);
-    // a smooth curve through every tracked spot (the ball keeps its sharp turn at the rim)
-    function at(a, t) {
-      var T = PLAY.t, i = 0; while (i < T.length - 2 && T[i + 1] < t) i++;
-      var u = Math.max(0, Math.min(1, (t - T[i]) / (T[i + 1] - T[i]))), d = a[i + 1] - a[i], hit = a === bx || a === by || a === bz;
-      function m(j) { return j === 0 || j === T.length - 1 || (hit && T[j] === PLAY.f) ? d : (a[j + 1] - a[j - 1]) / 2; }
-      return a[i] + u * m(i) + u * u * (3 * d - 2 * m(i) - m(i + 1)) + u * u * u * (m(i) + m(i + 1) - 2 * d);
-    }
+    var ball = svg.append('circle').attr('fill', '#e8862a').attr('stroke', '#141414').attr('stroke-width', 1).attr('r', 6.3);
+    var clock = svg.append('text').attr('x', 0).attr('y', Y(0) - 10).attr('font-size', nw ? 22 : 17).attr('fill', '#141414');   // the real game clock
+    function at(a, t) { var T = PLAY.t, i = 0; while (i < T.length - 2 && T[i + 1] < t) i++; var u = Math.max(0, Math.min(1, (t - T[i]) / (T[i + 1] - T[i]))); return a[i] + (a[i + 1] - a[i]) * u; }
     function path(px, py, a, b) { var q = [], z; for (z = a; z < b; z += 40) q.push(z); q.push(b); return d3.line()(q.map(function (z) { return [X(at(px, z)), Y(at(py, z))]; })); }
-    var bx = PLAY.b.map(function (b) { return b[0]; }), by = PLAY.b.map(function (b) { return b[1]; }), bz = PLAY.b.map(function (b) { return b[2]; });
-    var was = 0, caught = 0, live = false, solo = false;   // live = the clip is running, so sizes, numbers and names slide instead of jumping
+    var bx = PLAY.b.map(function (b) { return b[0]; }), by = PLAY.b.map(function (b) { return b[1]; });
+    var end = PLAY.t[PLAY.t.length - 1], solo = false;   // true while 'Rebound: Josh Hart' is up
     function draw(t) {
-      var now = performance.now(), ease = live ? 1 - Math.exp(-Math.min(60, now - was) / 120) : 1, quick = 1 - Math.pow(1 - ease, 2.5), moving = t !== draw.t; was = now; draw.t = t;
       var k = t < STAGE[1] ? 0 : t < STAGE[2] ? 1 : t < STAGE[3] ? 2 : 3, loose = t > STAGE[2];   // the model's last number is 0.2 s after the rim, so no numbers after that
       dots.each(function (p) {
-        if (p.ds) { var kk = 0; PLAY.t.forEach(function (z, i) { if (z <= t + 1) kk = i; }); p.d = p.ds[kk]; } if (p.d === 0 && at(p.y, t) > DEEP - 5) p.d = 1;   // which side of the dot the name sits on
-        var x = X(at(p.x, t)), y = Y(at(p.y, t)), goal = loose ? p.p[2] : p.p[k], n = d3.select(this), tx = n.select('text'), f = p.g ? fs * 1.3 : fs;
-        p.v = p.v === undefined ? goal : p.v + (goal - p.v) * ease;
-        var r = F * (0.75 + 1.7 * Math.sqrt(Math.min(p.v, 80) / 100)) * (solo && p.g ? 1 + 0.45 * Math.exp(-(now - caught) / 170) : 1);
-        n.attr('display', (p.h && t > p.h) || at(p.y, t) > DEEP - 1.5 ? 'none' : null).attr('opacity', solo ? (p.g ? 1 : 0.1) : !cur || cur.f.indexOf(p.l) >= 0 ? 1 : 0.22);
-        n.select('circle').attr('cx', x).attr('cy', y).attr('r', r);
-        tx.text(solo || nw && (cur ? cur.f.indexOf(p.l) < 0 : p.p[Math.min(k, 2)] < 7 && !p.g) ? '' : loose ? p.l : p.l + ' ' + (p.v < 1 ? '<1' : Math.round(p.v)) + '%');
-        var half = tx.node().getComputedTextLength() / 2, ox = p.d === 2 ? r + 4 + half : p.d === 3 ? -r - 4 - half : 0, oy = p.d === 0 ? r + f : p.d === 1 ? -r - 4 : f * 0.35;
-        p.ox = p.ox === undefined ? ox : p.ox + (ox - p.ox) * quick; p.oy = p.oy === undefined ? oy : p.oy + (oy - p.oy) * quick;
-        tx.attr('x', Math.max(half + 2, Math.min(698 - half, x + p.ox))).attr('y', y + p.oy);
+        p.d = p.ds[Math.floor(Math.min(t, end) / 100)];   // which side of the dot the name sits on
+        var x = X(at(p.x, t)), y = Y(at(p.y, t)), v = p.p[Math.min(k, 2)], n = d3.select(this), tx = n.select('.ex-nm'), f = p.g ? fs * 1.3 : fs;
+        n.attr('display', (p.h && t > p.h) || at(p.y, t) > DEEP - 1.5 ? 'none' : null).attr('opacity', !cur || cur.f.indexOf(p.l) >= 0 ? 1 : 0.22);
+        n.select('circle').attr('cx', x).attr('cy', y);
+        tx.text((solo && p.g) || nw && (cur ? cur.f.indexOf(p.l) < 0 : p.p[Math.min(k, 2)] < 7 && !p.g) ? '' : loose ? p.l : p.l + ' ' + (v < 1 ? '<1' : Math.round(v)) + '%');
+        var half = tx.node().getComputedTextLength() / 2, ox = p.d === 2 ? R + 4 + half : p.d === 3 ? -R - 4 - half : 0, oy = p.d === 0 ? R + f * 0.95 : p.d === 1 ? -R - 5 : f * 0.33;
+        tx.attr('x', Math.max(half + 2, Math.min(698 - half, x + ox))).attr('y', y + oy);
       });
-      ball.attr('cx', X(at(bx, t))).attr('cy', Y(at(by, t))).attr('r', 5 + at(bz, t) * 0.35);
-      var z = at(bz, t); shade.attr('cx', X(at(bx, t)) + z * 0.9).attr('cy', Y(at(by, t)) + z * 1.1).attr('r', 5 + z * 0.2);
-      tail.attr('d', live && moving && t > 0 ? path(bx, by, Math.max(t < STAGE[1] + 1 ? 0 : STAGE[1], t - 350), t) : null);
+      ball.attr('cx', solo ? X(at(star.x, t)) + 15 : X(at(bx, t))).attr('cy', solo ? Y(at(star.y, t)) - 11 : Y(at(by, t)));
+      var sec = Math.floor(at(PLAY.c, t) / 1000); clock.text('Q2 ' + Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2));
       trail.attr('d', path(star.x, star.y, 0, t));
       over.selectAll('*').remove(); notes.selectAll('*').remove();
       if (cur) marks(t);
@@ -858,7 +847,7 @@ var dash = (function () {
     var ST = [
       ['Positioning', [{ n: 'Expected rebounds', f: ['Hart'], a: 0, b: 0, rim: 'Hart' }]],
       ['Jockeying', [{ n: 'Position gained', f: ['Hart'], a: 0, b: 1, rim: 'Hart', off: [-30, -10] }, { n: 'Position denied', f: ['McBride', 'Daniels'], a: 0, b: 1, link: ['McBride', 'Daniels'] }]],
-      ['Crashing', [{ n: 'Crash', f: ['Kuminga'], a: 0, b: 1, rim: 'Kuminga', path: ['Kuminga'] }, { n: 'Crash rate', f: ['Kuminga', 'Johnson', 'Alexander-Walker', 'Daniels'], a: 0, b: 1, path: ['Kuminga', 'Johnson', 'Alexander-Walker', 'Daniels'] }, { n: 'Crash speed', f: ['Kuminga'], a: 0, b: 1, rim: 'Kuminga', path: ['Kuminga'] }, { n: 'Crash value', f: ['Kuminga'], a: 0, b: 1, path: ['Kuminga'] }, { n: 'Boxed out when he crashes', f: ['Kuminga', 'McBride'], a: 0, b: 2, path: ['Kuminga'], link: ['McBride', 'Kuminga'], off: [34, 42] }]],
+      ['Crashing', [{ n: 'Crash', f: ['Kuminga'], a: 0, b: 1, rim: 'Kuminga', off: [36, 30], path: ['Kuminga'] }, { n: 'Crash rate', f: ['Kuminga', 'Johnson', 'Alexander-Walker', 'Daniels'], a: 0, b: 1, path: ['Kuminga', 'Johnson', 'Alexander-Walker', 'Daniels'] }, { n: 'Crash speed', f: ['Kuminga'], a: 0, b: 1, rim: 'Kuminga', off: [36, 30], path: ['Kuminga'] }, { n: 'Crash value', f: ['Kuminga'], a: 0, b: 1, path: ['Kuminga'] }, { n: 'Boxed out when he crashes', f: ['Kuminga', 'McBride'], a: 0, b: 2, path: ['Kuminga'], link: ['McBride', 'Kuminga'], off: [34, 42] }]],
       ['Boxing out', [{ n: 'Box-out', f: ['McBride', 'Kuminga'], a: 0, b: 2, ring: 'McBride', link: ['McBride', 'Kuminga'], off: [34, 42] }, { n: 'Find rate', f: ['Hart', 'Kuminga'], a: 0, b: 1, ring: 'Hart', ringR: 6, link: ['Hart', 'Kuminga'], off: [-34, 0] }]],
       ['Conversion', [{ n: 'Bounce luck', f: ['Hart'], a: 1, b: 2 }, { n: 'Balls reached', f: ['Hart', 'Kuminga'], a: 2, b: 2400, ring: 'Hart' }, { n: 'Balls secured', f: ['Hart', 'Kuminga'], a: 2400, b: 3, ring: 'Hart' }, { n: 'Conversion skill', f: ['Hart'], a: 2, b: 3 }]],
       ['Overall', [{ n: 'Rebounds over expected', f: ['Hart'], a: 0, b: 3 }, { n: 'Team value', f: ['Hart', 'Towns', 'Bridges', 'Brunson', 'McBride'], a: 0, b: 3 }]]
@@ -902,18 +891,10 @@ var dash = (function () {
     // keep the words and the court on screen when something is clicked
     function see() { var q = document.getElementById('ex-court').getBoundingClientRect(), c = document.getElementById('ex-text').getBoundingClientRect(); if (q.top < 0 || c.bottom > innerHeight) document.getElementById('ex-court').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     // shows for a moment when Hart gets the ball
-    var pop = svg.append('g').attr('id', 'ex-pop'), WIDE = [-6, 0, 712, (DEEP + TOP) * F], TIGHT = [X(at(star.x, 2800)) - 118, 0, 396, 396 * WIDE[3] / 712];
-    [['Rebound:', -87], [star.n, 86]].forEach(function (w) { pop.append('text').attr('x', TIGHT[0] + 198 + w[1]).attr('y', TIGHT[3] * 0.76).attr('text-anchor', 'middle').attr('font-size', 38).attr('font-weight', 700).attr('fill', '#141414').attr('stroke', 'var(--panel)').attr('stroke-width', 7).attr('paint-order', 'stroke').attr('stroke-linejoin', 'round').text(w[0]); });
-    function camera(to, ms, wait) { var from = svg.attr('viewBox').split(' ').map(Number); svg.interrupt().transition().delay(wait || 0).duration(ms).ease(d3.easeCubicInOut).attrTween('viewBox', function () { var f = d3.interpolateArray(from, to); return function (u) { return f(u).join(' '); }; }); }
-    function catchIt() {   // the rings and the bump when he grabs it
-      var cx = X(at(star.x, end)), cy = Y(at(star.y, end)); caught = performance.now();
-      [0, 170].forEach(function (d) { fx.append('circle').attr('cx', cx).attr('cy', cy).attr('r', 30).attr('fill', 'none').attr('stroke', '#F58426').attr('stroke-width', 6).attr('opacity', 0).transition().delay(d).duration(0).attr('opacity', 1).transition().duration(750).ease(d3.easeCubicOut).attr('r', 105).attr('stroke-width', 0.5).attr('opacity', 0).remove(); });
-    }
-    function stop() { if (raf) cancelAnimationFrame(raf); raf = null; pop.classed('on', false); live = solo = false; fx.selectAll('*').remove(); svg.interrupt().attr('viewBox', WIDE.join(' ')); }
-    function ripple(x, y, c, w) { fx.append('circle').attr('cx', X(x)).attr('cy', Y(y)).attr('r', X(0.75)).attr('fill', 'none').attr('stroke', c).attr('stroke-width', 4).attr('opacity', 1).transition().duration(800).ease(d3.easeCubicOut).attr('r', X(w)).attr('stroke-width', 0.5).attr('opacity', 0).remove(); }
-    function run(from, to, ms, then) { var s = null; live = true; (function f(now) { if (s === null) s = now; var u = Math.max(0, Math.min(1, (now - s) / ms)); draw(from + (to - from) * (0.5 * u + 0.5 * u * u * (3 - 2 * u))); if (u < 1) raf = requestAnimationFrame(f); else { raf = null; if (then) then(); else hold(700, function () { live = false; raf = null; draw(to); }); } })(performance.now()); }
-    function hold(ms, then) { var s = performance.now(); (function f(now) { if (live) draw(draw.t); if (now - s < ms) raf = requestAnimationFrame(f); else then(); })(s); }
-    var end = PLAY.t[PLAY.t.length - 1];
+    var pop = svg.append('text').attr('id', 'ex-pop').attr('display', 'none').attr('text-anchor', 'middle').attr('x', X(at(star.x, 2800))).attr('y', Y(at(star.y, 2800)) - 27).attr('font-size', fs * 1.3).attr('font-weight', 700).attr('fill', '#141414').attr('stroke', 'var(--panel)').attr('stroke-width', 6).attr('paint-order', 'stroke').attr('stroke-linejoin', 'round').text('Rebound: ' + star.n);
+    function stop() { if (raf) cancelAnimationFrame(raf); raf = null; pop.attr('display', 'none'); solo = false; }
+    function run(from, to, ms, then) { var s = null; (function f(now) { if (s === null) s = now; var u = Math.max(0, Math.min(1, (now - s) / ms)); draw(from + (to - from) * u); if (u < 1) raf = requestAnimationFrame(f); else { raf = null; if (then) then(); } })(performance.now()); }
+    function hold(ms, then) { var s = performance.now(); (function f(now) { if (now - s < ms) raf = requestAnimationFrame(f); else then(); })(s); }
     var playB = document.getElementById('ex-play');   // on the court before the clip and again when it ends
     svg.on('click', function () { playB.click(); });
     document.querySelectorAll('#ex-steps button, #ex-play').forEach(function (b) {
@@ -921,11 +902,11 @@ var dash = (function () {
         stop(); clearStat(); trail.attr('display', null); playB.hidden = b.dataset.k !== '0'; if (b.dataset.play) see();
         if (b.dataset.k) { draw(STAGE[+b.dataset.k]); return; }
         draw(0);
-        hold(800, function () { run(0, STAGE[1], 2400, function () { ripple(25, 5.25, '#c8501e', 3.5);
-          hold(1700, function () { run(STAGE[1], STAGE[2], 450, function () {
-            hold(2000, function () { camera(TIGHT, 1500, 900); run(STAGE[2], end, 2500, function () {
-              solo = true; catchIt(); draw(end); pop.classed('on', true);
-              hold(2100, function () { pop.classed('on', false); solo = false; camera(WIDE, 700); hold(800, function () { live = false; raf = null; draw(end); playB.hidden = false; }); });
+        hold(1200, function () { run(0, STAGE[1], 2400, function () {
+          hold(1700, function () { run(STAGE[1], STAGE[2], 400, function () {
+            hold(1700, function () { run(STAGE[2], end, 2800, function () {
+              solo = true; draw(end); pop.attr('display', null);
+              hold(2400, function () { raf = null; pop.attr('display', 'none'); solo = false; draw(end); playB.hidden = false; });
             }); });
           }); });
         }); });
