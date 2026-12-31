@@ -120,21 +120,9 @@ body { background: var(--page); } .rr section { margin-top: 26px; } .rr #view-pl
 <main class="rr">
   <header class="rr-top">
     <div><h1 id="title"><a href="#">Rebounding Repo</a></h1></div>
-    <nav class="rr-nav" aria-label="Sections"><a href="#example">Example</a><a href="#player">Player</a><a href="#leaders">Leaders</a><a href="#leaderboards">Leaderboards</a><a href="#build-chart">Chart</a><a href="#definitions">Definitions</a></nav>
+    <nav class="rr-nav" aria-label="Sections"><a href="#player">Player</a><a href="#example">Example</a><a href="#leaders">Leaders</a><a href="#leaderboards">Leaderboards</a><a href="#build-chart">Chart</a><a href="#definitions">Definitions</a></nav>
   </header>
   <p class="rr-sub"><span class="rr-by">By <a href="https://noahgamza.github.io/">Noah Gamza</a>.</span> Attempting to define rebounding metrics through 574 games of NBA tracking data from the 2025-26 season, covering 289 players with at least 200 rebounding chances on both ends. <a href="https://ngsportsanalytics.substack.com/p/building-metrics-to-evaluate-rebounding" target="_blank" rel="noopener"><b>Read the full paper</b></a>.</p>
-  <section id="example">
-    <h2>The model on one play</h2>
-    <p class="ex-in">Knicks vs. Hawks, Game 1 of the first round, April 18, 2026, about seven minutes left in the second quarter. Mouhamed Gueye misses a three and Josh Hart gets the rebound. Each percentage is that player's chance of getting the rebound.</p>
-    <div class="st-tabs" id="ex-steps"><button type="button" data-play="1">Play it</button><button type="button" data-k="0">1. Release</button><button type="button" data-k="1">2. Rim</button><button type="button" data-k="2">3. Bounce</button><button type="button" data-k="3">4. Rebound</button></div>
-    <div id="ex-court"><button type="button" id="ex-play" data-play="1" aria-label="Play the clip"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48"/><path d="M37 27L72 48L37 69Z"/></svg></button></div>
-    <p class="ex-key"><i style="background:#c23b3b"></i>Hawks, on offense <i style="background:#1d6fb8"></i>Knicks, on defense <i style="background:#e8862a"></i>Ball</p>
-    <div id="ex-text" aria-live="polite"><b id="ex-math"></b><span id="ex-say"></span> <button type="button" id="ex-next" class="rr-more" hidden>Next stat</button></div>
-    <p class="ex-ask">Click a stat to see how it works on this play.</p>
-    <div id="ex-stats"></div>
-    <details id="ex-more"><summary>Show every player's chances</summary><div id="ex-table"></div><p class="rr-note">These are the model's actual numbers for the play, from a version that never saw this game. The model only gives a chance at the release, the rim and the bounce, so there are no percentages after that.</p></details>
-  </section>
-
   <div class="rr-tools rr-pick" id="player">
     <label>Player <select id="pick"></select></label>
     <label>Compare with <select id="cmp"><option value="all">All players</option><option value="pos">Same position</option></select></label>
@@ -150,6 +138,18 @@ body { background: var(--page); } .rr section { margin-top: 26px; } .rr #view-pl
       <div id="player-card" data-draw="card"></div>
     </section>
   </div>
+
+  <section id="example">
+    <h2>The model on one play</h2>
+    <p class="ex-in">Knicks vs. Hawks, Game 1 of the first round, April 18, 2026, about seven minutes left in the second quarter. Mouhamed Gueye misses a three and Josh Hart gets the rebound. Each percentage is that player's chance of getting the rebound.</p>
+    <div class="st-tabs" id="ex-steps"><button type="button" data-play="1">Play it</button><button type="button" data-k="0">1. Release</button><button type="button" data-k="1">2. Rim</button><button type="button" data-k="2">3. Bounce</button><button type="button" data-k="3">4. Rebound</button></div>
+    <div id="ex-court"><button type="button" id="ex-play" data-play="1" aria-label="Play the clip"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48"/><path d="M37 27L72 48L37 69Z"/></svg></button></div>
+    <p class="ex-key"><i style="background:#c23b3b"></i>Hawks, on offense <i style="background:#1d6fb8"></i>Knicks, on defense <i style="background:#e8862a"></i>Ball</p>
+    <div id="ex-text" aria-live="polite"><b id="ex-math"></b><span id="ex-say"></span> <button type="button" id="ex-next" class="rr-more" hidden>Next stat</button></div>
+    <p class="ex-ask">Click a stat to see how it works on this play.</p>
+    <div id="ex-stats"></div>
+    <details id="ex-more"><summary>Show every player's chances</summary><div id="ex-table"></div><p class="rr-note">These are the model's actual numbers for the play, from a version that never saw this game. The model only gives a chance at the release, the rim and the bounce, so there are no percentages after that.</p></details>
+  </section>
 
   <div id="view-home">
   <section id="leaders">
